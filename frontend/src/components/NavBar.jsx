@@ -1,9 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function NavBar() {
   const { token, user, role, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const handleLogout = () => {
     logout();
@@ -18,12 +19,27 @@ export default function NavBar() {
         </Link>
 
         <nav className="nav-links">
-          {!token && <Link to="/">Login</Link>}
+          {!token && (
+            <Link to="/" className={pathname === '/' ? 'active' : ''}>
+              Login
+            </Link>
+          )}
           {token && (
             <>
-              <Link to="/book">Book Appointment</Link>
-              <Link to="/my-appointments">My Appointments</Link>
-              {role === 'doctor' && <Link to="/doctor">Doctor Panel</Link>}
+              <Link to="/book" className={pathname === '/book' ? 'active' : ''}>
+                Book Appointment
+              </Link>
+              <Link
+                to="/my-appointments"
+                className={pathname === '/my-appointments' ? 'active' : ''}
+              >
+                My Appointments
+              </Link>
+              {role === 'doctor' && (
+                <Link to="/doctor" className={pathname === '/doctor' ? 'active' : ''}>
+                  Doctor Panel
+                </Link>
+              )}
             </>
           )}
         </nav>

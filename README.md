@@ -53,7 +53,7 @@ Measured with `npm run build` (`vite build`) in `/frontend`:
 | Build State | Main JS Bundle (`index-*.js`) | Main Gzip | Separate Lazy Chunk |
 | --- | --- | --- | --- |
 | Before lazy loading | 269.54 kB | 85.38 kB | None |
-| After lazy loading (`React.lazy` + `Suspense`) | 271.07 kB | 86.00 kB | `DoctorPanel-fugYw5GV.js` (`0.47 kB`, `0.31 kB` gzip) |
+| After lazy loading (`React.lazy` + `Suspense`) | 271.24 kB | 86.03 kB | `DoctorPanel-BkJynzis.js` (`0.47 kB`, `0.31 kB` gzip) |
 
 `DoctorPanel` is emitted as its own chunk and downloaded only when a user with role `doctor` navigates to `/doctor`.
 
